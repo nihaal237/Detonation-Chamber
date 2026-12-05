@@ -31,3 +31,5 @@ reports/
 *.log
 *.evtx
 *.pml
+# Local research data and validation outputs
+handoff3_validation/
