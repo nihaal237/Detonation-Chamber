@@ -30,7 +30,7 @@ RF_DIR = Path('reports/real_static_baseline')
 
 def main():
     if not INPUT.is_file():
-        raise SystemExit(f'Missing {INPUT}. Run prepare_handoff3.py first.')
+        raise SystemExit(f'Missing {INPUT}. Run prepare_dataset.py first.')
     df = pd.read_csv(INPUT, dtype={'sha256': 'string'})
     needed = FEATURES + ['sha256', 'is_malware']
     missing = [c for c in needed if c not in df.columns]

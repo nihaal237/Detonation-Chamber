@@ -44,7 +44,7 @@ def make_model(algorithm: str):
 
 def main():
     if not STATIC_CSV.is_file() or not ZIP_FILE.is_file():
-        raise SystemExit('Run prepare_handoff3.py and put Handoff3_for_Nihaal.zip in the repo root.')
+        raise SystemExit('Run prepare_dataset.py and put Handoff3_for_Nihaal.zip in the repo root.')
 
     static = pd.read_csv(STATIC_CSV, dtype={'sha256': str})
     dynamic = load_dynamic()

@@ -1,4 +1,4 @@
-"""Detonation Chamber — static, dynamic, and combined demonstration dashboard (Step 19).
+"""Detonation Chamber â€” static, dynamic, and combined demonstration dashboard (Step 19).
 
 From repository root:
     python -m streamlit run src/dashboard/app.py
@@ -31,9 +31,9 @@ EVENT_TYPES = ["process_create", "file_create", "file_modify", "file_delete", "r
 WINDOWS = [10, 30, 60, 180]
 HASH_RE = re.compile(r"[a-f0-9]{64}")
 
-st.set_page_config(page_title="Detonation Chamber", page_icon="🛡️", layout="wide")
-st.title("🛡️ Detonation Chamber")
-st.caption("Static + behavioral analysis • Research demonstration • No executable files opened or run")
+st.set_page_config(page_title="Detonation Chamber", page_icon="ðŸ›¡ï¸", layout="wide")
+st.title("ðŸ›¡ï¸ Detonation Chamber")
+st.caption("Static + behavioral analysis â€¢ Research demonstration â€¢ No executable files opened or run")
 
 @st.cache_data(show_spinner=False)
 def read_dataset(path: str, modified: float) -> pd.DataFrame:
@@ -50,7 +50,7 @@ def load_trusted_model(path: str, modified: float):
     return joblib.load(path)
 
 if not DATA.is_file() or not MODEL.is_file() or not INFO.is_file():
-    st.error("Required local files not found. Run prepare_handoff3.py and export_static_model.py first.")
+    st.error("Required local files not found. Run prepare_dataset.py and export_static_model.py first.")
     st.code("handoff3_validation/static_ready.csv\nartifacts/static_predictor/static_random_forest.joblib\nartifacts/static_predictor/model_info.json")
     st.stop()
 
@@ -150,7 +150,7 @@ with st.sidebar:
         st.info("No samples in this category")
         st.stop()
     hashes = subset["sha256"].astype(str).tolist()
-    chosen = st.selectbox("Executable SHA-256", hashes, format_func=lambda s: f"{s[:12]}…{s[-8:]}")
+    chosen = st.selectbox("Executable SHA-256", hashes, format_func=lambda s: f"{s[:12]}â€¦{s[-8:]}")
     st.caption("The selected file is a sanitized feature record, not an executable.")
 
 sample_tab, evaluation_tab = st.tabs(["Sample analysis", "Experiments & Evaluation"])
@@ -355,7 +355,7 @@ with sample_tab:
 
 with evaluation_tab:
     st.header("Experiments & Evaluation")
-    st.caption("Read directly from local reports/ • Handoff 3 preliminary research results")
+    st.caption("Read directly from local reports/ â€¢ Handoff 3 preliminary research results")
     st.warning("Small, non-representative dataset; reported malware categories are not independently verified. Avoid interpreting test scores as real-world detection performance.")
 
     REPORTS = ROOT / "reports"
@@ -396,7 +396,7 @@ with evaluation_tab:
     def percent(v: float) -> str:
         return f"{float(v)*100:.1f}%"
 
-    st.subheader("1. Static vs dynamic vs combined — matched samples")
+    st.subheader("1. Static vs dynamic vs combined â€” matched samples")
     st.caption("Fair feature comparison: every model is tested on the same 20 held-out executables from 77 paired records.")
     paired = csv_report("real_paired_comparison/model_comparison.csv")
     if paired is not None:
@@ -423,7 +423,7 @@ with evaluation_tab:
         else:
             st.error(f"Paired report missing columns: {sorted(required - set(paired.columns))}")
 
-    st.subheader("2. Early detection — observation windows")
+    st.subheader("2. Early detection â€” observation windows")
     st.caption("All windows use the same 85 log identities and the same 22 held-out samples; models are fitted separately at each window.")
     early = csv_report("real_early_detection/window_comparison.csv")
     if early is not None:
@@ -473,7 +473,7 @@ with evaluation_tab:
             families = categories["reported_categories"]
             summary_rows = [{"Model": name, "Accuracy": value["test_accuracy"], "Balanced accuracy": value["test_balanced_accuracy"], "Macro-F1": value["test_macro_f1"]} for name, value in models.items()]
             st.dataframe(pd.DataFrame(summary_rows), hide_index=True, use_container_width=True)
-            chosen_model = st.selectbox("Confusion matrix — model", list(models.keys()), key="category_matrix_model")
+            chosen_model = st.selectbox("Confusion matrix â€” model", list(models.keys()), key="category_matrix_model")
             matrix = models[chosen_model]["confusion_matrix"]
             if len(matrix) != len(families) or any(len(r) != len(families) for r in matrix):
                 raise ValueError("Confusion matrix dimensions do not match the category list")

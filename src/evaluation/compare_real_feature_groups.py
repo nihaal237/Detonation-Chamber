@@ -27,7 +27,7 @@ SEED = 42
 
 def main():
     if not STATIC_CSV.is_file():
-        raise SystemExit('Missing static-ready CSV. Run prepare_handoff3.py first.')
+        raise SystemExit('Missing static-ready CSV. Run prepare_dataset.py first.')
     if not Path('Handoff3_for_Nihaal.zip').is_file():
         raise SystemExit('Missing Handoff3_for_Nihaal.zip in repo root.')
 

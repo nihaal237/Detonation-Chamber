@@ -1,4 +1,4 @@
-"""Reproducible Detonation Chamber handoff evaluation and model export.
+﻿"""Reproducible Detonation Chamber handoff evaluation and model export.
 
 Run from repository root:
     python src/pipeline/run_pipeline.py --handoff Handoff3_for_Nihaal.zip
@@ -23,7 +23,7 @@ import zipfile
 
 # All stages are existing project scripts; this file orchestrates them.
 STAGES = [
-    'src/feature_engineering/prepare_handoff3.py',
+    'src/feature_engineering/prepare_dataset.py',
     'src/models/train_static_baseline.py',
     'src/models/train_gradient_boosting_static.py',
     'src/models/train_dynamic_baseline.py',
@@ -150,7 +150,7 @@ def main() -> int:
             print('Publishing failed. Staged workspace or partial outputs may need inspection.', file=sys.stderr)
             raise
 
-    print(f'\nSUCCESS — versioned results: {published}')
+    print(f'\nSUCCESS â€” versioned results: {published}')
     if not args.promote:
         print('Active reports/models UNCHANGED. Review the versioned outputs before running with --promote.')
     else:
@@ -164,3 +164,4 @@ if __name__ == '__main__':
     except (subprocess.CalledProcessError, RuntimeError, zipfile.BadZipFile) as exc:
         print(f'PIPELINE FAILED: {exc}', file=sys.stderr)
         raise SystemExit(1)
+

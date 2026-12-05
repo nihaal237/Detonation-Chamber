@@ -1,7 +1,7 @@
 """Validate the Detonation Chamber Handoff ZIP without extracting any executables.
 
 Usage:
-    python prepare_handoff3.py Handoff3_for_Nihaal.zip
+    python prepare_dataset.py Handoff3_for_Nihaal.zip
 
 Outputs under handoff3_validation/: static_ready.csv, dynamic_manifest.csv,
 combined_manifest.csv, missing_static_for_dynamic.csv, validation_summary.txt
@@ -41,7 +41,7 @@ def write_csv(path, rows, columns):
 
 def main():
     if len(sys.argv) != 2:
-        print('Usage: python prepare_handoff3.py Handoff3_for_Nihaal.zip')
+        print('Usage: python prepare_dataset.py Handoff3_for_Nihaal.zip')
         return 2
     archive = Path(sys.argv[1])
     if not archive.is_file():

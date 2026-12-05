@@ -37,7 +37,7 @@ FEATURES = [
 
 def main():
     if not INPUT.is_file():
-        raise SystemExit(f"Missing {INPUT}. Run prepare_handoff3.py first.")
+        raise SystemExit(f"Missing {INPUT}. Run prepare_dataset.py first.")
     df = pd.read_csv(INPUT, dtype={"sha256": "string"})
     required = FEATURES + ["sha256", "is_malware"]
     missing = [col for col in required if col not in df.columns]
