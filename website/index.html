@@ -26,6 +26,7 @@
     <a href="#detection">Detection</a>
     <a href="#families">Families</a>
     <a href="#early">Early windows</a>
+    <a href="#reproduce">Reproduce</a>
     <a href="#limits">Limits</a>
   </nav>
   <a class="btn sm" href="https://github.com/nihaal237/Detonation-Chamber" target="_blank" rel="noopener">
@@ -186,22 +187,24 @@
           <div><div class="v">56</div><div class="l">held-out samples</div></div>
         </div>
       </div>
-      <div class="card reveal d2" data-view="chart" id="binCard">
+      <div class="card reveal d2">
         <div class="card-head">
           <div><h3>Held-out macro-F1 by feature group</h3><div class="sub">Dot plot · axis starts at 0.80</div></div>
-          <div class="seg"><button class="on" data-v="chart">Chart</button><button data-v="table">Table</button></div>
         </div>
         <div class="legend" style="margin-bottom:8px">
           <span><i class="dot" style="background:var(--series-1)"></i>Random Forest</span>
           <span><i class="dot" style="background:var(--series-2)"></i>Gradient Boosting</span>
         </div>
-        <div class="view chart-view"><div class="chart" id="chBinary"></div></div>
-        <div class="view table-view"><table class="tbl" id="tblBinary"></table></div>
+        <div class="chart" id="chBinary"></div>
       </div>
-      <div class="card reveal d3">
-        <div class="card-head"><div><h3>Benign false-positive rate</h3><div class="sub">Share of 18 benign test files flagged</div></div></div>
-        <div class="chart" id="chFpr"></div>
-        <p class="note">Dynamic features flag fewer benign programs (3 of 18) than static or combined (4 of 18), for both algorithms.</p>
+      <div class="card reveal d3" data-view="table">
+        <div class="card-head">
+          <div><h3>Binary detection results</h3><div class="sub">Experiment 1 · 56 held-out samples</div></div>
+          <div class="seg"><button class="on" data-v="table">Table</button><button data-v="chart">FPR chart</button></div>
+        </div>
+        <div class="view table-view"><table class="tbl compact" id="tblBinary"></table></div>
+        <div class="view chart-view"><div class="chart" id="chFpr"></div></div>
+        <p class="note">FPR = benign false-positive rate. Best macro-F1 (combined Gradient Boosting) is not the lowest FPR.</p>
       </div>
     </div>
   </div>
@@ -214,7 +217,7 @@
       <div><span class="eyebrow reveal">False positives</span><h2 class="reveal d1">When malware stays quiet,<br>static features carry it.</h2></div>
       <p class="reveal d2"><b>96 of 224</b> paired records were thin. Policies were compared with training-only cross-validation, so the selection never peeks at the held-out set.</p>
     </div>
-    <div class="grid" style="grid-template-columns: 1fr 1fr .8fr">
+    <div class="grid" style="grid-template-columns: .9fr .9fr 1fr">
       <div class="card reveal d1">
         <div class="card-head"><div><h3>Macro-F1 by policy</h3><div class="sub">Training-fold cross-validation · higher is better</div></div></div>
         <div class="chart" id="chPolF1"></div>
@@ -223,11 +226,12 @@
         <div class="card-head"><div><h3>Benign false-positive rate</h3><div class="sub">Training-fold cross-validation · lower is better</div></div></div>
         <div class="chart" id="chPolFpr"></div>
       </div>
-      <div class="card reveal d3" style="display:flex;flex-direction:column;gap:14px">
-        <div class="hero-num">
-          <div class="sub" style="margin-bottom:10px">Thin share of paired records</div>
-          <div class="big">43<span style="font-size:.5em;color:var(--text-muted)">%</span></div>
-          <div class="chart" id="chThinBar" style="margin-top:14px"></div>
+      <div class="card reveal d3" style="display:flex;flex-direction:column;gap:12px">
+        <div><h3>Thin-run policy results</h3><div class="sub">Experiment 2 · training-only cross-validation</div></div>
+        <table class="tbl compact" id="tblPolicy"></table>
+        <div>
+          <div class="sub" style="margin-bottom:6px">Thin share of 224 paired records · 43%</div>
+          <div class="chart" id="chThinBar"></div>
         </div>
         <div class="callout"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Training CV selected <b>static-only</b>. Exploratory held-out results favored the rich-dynamic / static-fallback policy (macro-F1 0.896). Thin traces did not explain every false alarm.</span></div>
       </div>
@@ -244,7 +248,7 @@
     </div>
     <div class="grid" style="grid-template-columns: .8fr 1.2fr">
       <div class="card reveal d1">
-        <div class="card-head"><div><h3>Four-family classification</h3><div class="sub">AgentTesla · CoinMiner · LockBit · RemcosRAT</div></div></div>
+        <div class="card-head"><div><h3>Four-family classification</h3><div class="sub">Experiment 3 · 97 rich, SHA-paired malware records</div></div></div>
         <table class="tbl" id="tblFam"></table>
         <div class="split">
           <div><div class="v grad">0.831</div><div class="l">best held-out macro-F1<br>(dynamic Gradient Boosting)</div></div>
@@ -254,7 +258,7 @@
       </div>
       <div class="card reveal d2" data-view="chart" id="lofoCard">
         <div class="card-head">
-          <div><h3>Leave-one-family-out recall</h3><div class="sub">Combined Random Forest · withheld family never seen in training</div></div>
+          <div><h3>Leave-one-family-out recall</h3><div class="sub">Experiment 4 · combined Random Forest · withheld family never seen in training</div></div>
           <div class="seg"><button class="on" data-v="chart">Chart</button><button data-v="table">Table</button></div>
         </div>
         <div class="view chart-view"><div class="chart" id="chLofo"></div></div>
@@ -273,24 +277,22 @@
       <p class="reveal d2">Separate models fitted on cumulative events up to 10, 30, 60 and 180 seconds — reconstructed from the existing 180-second captures, not shorter sandbox runs.</p>
     </div>
     <div class="grid" style="grid-template-columns: 1.45fr .85fr">
-      <div class="card reveal d1" data-view="chart" id="earlyCard">
+      <div class="card reveal d1">
         <div class="card-head">
           <div><h3>Held-out macro-F1 vs. cumulative window</h3><div class="sub">Axis starts at 0.80 · hover for values</div></div>
-          <div class="seg"><button class="on" data-v="chart">Chart</button><button data-v="table">Table</button></div>
         </div>
         <div class="legend" style="margin-bottom:6px">
           <span><i class="dot" style="background:var(--series-1)"></i>Random Forest</span>
           <span><i class="dot" style="background:var(--series-2)"></i>Gradient Boosting</span>
         </div>
-        <div class="view chart-view"><div class="chart" id="chEarly"></div></div>
-        <div class="view table-view"><table class="tbl" id="tblEarly"></table></div>
+        <div class="chart" id="chEarly"></div>
       </div>
       <div class="grid" style="grid-template-rows: auto auto auto; align-content: start">
-        <div class="card hero-num reveal d2">
+        <div class="card reveal d2">
           <span class="glow"></span>
-          <div class="sub" style="margin-bottom:10px">Random Forest at 10 s vs. 180 s</div>
-          <div class="big">0.855 <span style="font-size:.42em;color:var(--text-muted);letter-spacing:-.01em">→ 0.877</span></div>
-          <div class="lbl">Only +0.022 macro-F1 from waiting the full three minutes.</div>
+          <div class="card-head" style="margin-bottom:6px"><div><h3>Early-window results</h3><div class="sub">Experiment 5 · held-out macro-F1</div></div></div>
+          <table class="tbl compact" id="tblEarly"></table>
+          <p class="note">Random Forest gains only <b>+0.022</b> macro-F1 from waiting the full three minutes.</p>
         </div>
         <div class="card reveal d3">
           <div class="split" style="margin:0;padding:0;border:0">
@@ -304,20 +306,59 @@
   </div>
 </section>
 
-<!-- 08 LIMITS + TEAM -->
+<!-- 08 REPRODUCE -->
+<section class="slide" id="reproduce" data-title="Reproduce">
+  <div class="wrap">
+    <div class="slide-head">
+      <div><span class="eyebrow reveal">Run it yourself</span><h2 class="reveal d1">Reproduce the final<br>analysis in six steps.</h2></div>
+      <p class="reveal d2">Python 3.11, PowerShell, and the sanitized <code>Detonation_Chamber_Dataset_FINAL.zip</code> at the repository root. Run each step from the root, in order.</p>
+    </div>
+    <div class="grid" style="grid-template-columns: 1.25fr 1fr">
+      <div class="card reveal d1">
+        <ol class="steps">
+          <li><div><div class="t">Validate and audit the archive</div><div class="d"><code>python src/feature_engineering/prepare_dataset.py Detonation_Chamber_Dataset_FINAL.zip</code> → <code>final_dataset_validation/</code> (static_ready, dynamic and combined manifests, per-family counts, audits)</div></div></li>
+          <li><div><div class="t">Build behavioral features</div><div class="d"><code>python src/feature_engineering/build_dynamic_features.py Detonation_Chamber_Dataset_FINAL.zip</code> → <code>dynamic_features_final.csv</code>, <code>dynamic_feature_schema.json</code></div></div></li>
+          <li><div><div class="t">Run detection and evaluation experiments</div><div class="d"><code>train_binary_final.py</code> · <code>analyze_false_positives_final.py</code> · <code>train_families_final.py</code> · <code>leave_one_family_out_final.py</code> · <code>early_detection_final.py &lt;zip&gt;</code> → <code>reports/final_*/</code></div></div></li>
+          <li><div><div class="t">Export demonstration models</div><div class="d"><code>python src/models/export_final_models.py</code> → <code>artifacts/final_predictors/</code> (static, dynamic, combined Random Forest + <code>model_info.json</code>). Refuses to overwrite an existing folder.</div></div></li>
+          <li><div><div class="t">Launch the dashboard</div><div class="d"><code>python -m streamlit run src/dashboard/app.py</code> → <code>localhost:8501</code>: SHA-256 sample browser, PE metadata, behavior counts, cumulative timelines, predictions and the five evaluation reports.</div></div></li>
+          <li><div><div class="t">Optional prediction CLI</div><div class="d"><code>python src/models/predict.py --input final_dataset_validation/static_ready.csv --sha256 &lt;SHA256&gt; --model all</code> · models: static, dynamic, combined, all. Sanitized feature records only.</div></div></li>
+        </ol>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="card reveal d2">
+          <h3>Setup</h3>
+<pre class="code">python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip install streamlit altair</pre>
+          <p class="note"><b>Layout:</b> <code>src/</code> dataset · static_analysis · dynamic_analysis · feature_engineering · models · evaluation · dashboard. Generated locally (git-ignored): <code>reports/final_*/</code>, <code>final_dataset_validation/</code>, <code>artifacts/final_predictors/</code>.</p>
+        </div>
+        <div class="card reveal d3">
+          <h3>Dataset archive &amp; count reconciliation</h3>
+          <p class="note" style="margin-top:6px">The ZIP holds <code>dataset_all.csv</code>, behavioral logs under <code>dynamic/</code> and static PE records under <code>static/</code>; it is <b>not committed to GitHub</b>. The handover guide reports 231 completed / 133 usable samples; the audited ZIP has 232 completed active records and 133 rich logs. <code>remcosrat_25</code> appears under two SHA-256 values. Some legacy CSV event counts differ from the JSON logs, so features are derived from the logs; superseded entries are excluded before modeling.</p>
+        </div>
+        <div class="callout reveal d4"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>Safety:</b> the analytics and dashboard read sanitized metadata and JSON logs and never execute malware. Don't run suspicious binaries on a host or load untrusted <code>.joblib</code>/pickle files.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 LIMITS + TEAM -->
 <section class="slide" id="limits" data-title="Limits & team">
   <div class="wrap">
     <div class="slide-head">
       <div><span class="eyebrow reveal">Honest scope</span><h2 class="reveal d1">What these numbers<br>don't claim.</h2></div>
       <p class="reveal d2">All results are local held-out experiments on a small research dataset — not real-world detection guarantees.</p>
     </div>
-    <div class="grid lims">
-      <div class="card lim reveal d1"><h3><b>01</b>Network unobserved</h3><p>The Null adapter means missing network coverage is <i>unobserved</i>, not zero. Network features were excluded.</p></div>
-      <div class="card lim reveal d1"><h3><b>02</b>Quiet ≠ benign</h3><p>Quiet malware and benign utilities can leave near-identical traces. An empty trace proves nothing.</p></div>
-      <div class="card lim reveal d2"><h3><b>03</b>Imbalance</h3><p>Rich benign samples are scarce while LockBit writes thousands of files. Counts are log-transformed and classes weighted.</p></div>
-      <div class="card lim reveal d2"><h3><b>04</b>Writes only</h3><p>File-system reads were not counted, and three minutes limits what can be observed.</p></div>
-      <div class="card lim reveal d3"><h3><b>05</b>Unverified labels</h3><p>Family tags come from MalwareBazaar and were not independently confirmed.</p></div>
-      <div class="card lim reveal d3"><h3><b>06</b>In-sample demo</h3><p>Dashboard and CLI models are fitted on all data — for showcasing, not accuracy figures.</p></div>
+    <div class="grid lims four">
+      <div class="card lim reveal d1"><h3><b>01</b>Network unobserved</h3><p>The Null adapter means missing network coverage is <i>unobserved</i>, not zero attempts. Network features were excluded; a contained internal-only simulated network is a possible extension.</p></div>
+      <div class="card lim reveal d1"><h3><b>02</b>Thin activity &amp; false alarms</h3><p>Quiet malware and benign utilities can have similar traces. A short or empty trace does not establish that a program is benign.</p></div>
+      <div class="card lim reveal d1"><h3><b>03</b>Class &amp; activity imbalance</h3><p>Rich benign samples are scarce; LockBit often makes thousands of writes. Counts are log-transformed, balanced class weights used where supported, and Gradient Boosting uses sample weighting.</p></div>
+      <div class="card lim reveal d2"><h3><b>04</b>Incomplete coverage</h3><p>File-system reads were not counted — file activity mainly reflects writes. The three-minute window also limits what can be seen.</p></div>
+      <div class="card lim reveal d2"><h3><b>05</b>Smoke Loader underrepresented</h3><p>Only 4 of its 24 completed runs passed the rich-event threshold, plausibly due in part to absent network-dependent behavior.</p></div>
+      <div class="card lim reveal d2"><h3><b>06</b>Labels &amp; generalization</h3><p>MalwareBazaar tags were not independently confirmed; some benign programs occur in multiple versions; held-out samples share one collection process. Not field-validated.</p></div>
+      <div class="card lim reveal d3"><h3><b>07</b>In-sample demo scores</h3><p>Dashboard and CLI models are fitted on all available data — suitable for showcasing, not for accuracy figures or calibrated risk probabilities.</p></div>
+      <div class="card lim reveal d3"><h3><b>08</b>Responsible use</h3><p>Controlled academic evaluation only. No deployment or evasion guidance. Keep malware and capture media outside the repo; never load model files from untrusted sources.</p></div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px" class="reveal d4">
       <div class="team">

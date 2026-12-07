@@ -117,15 +117,18 @@
 
   table('tblBinary',
     [{ label: 'Algorithm' }, { label: 'Features' }, { label: 'Macro-F1', num: true }, { label: 'FPR', num: true }],
-    binary.flatMap((b) => [
-      { cells: [`<i class="sw" style="background:${C.s1}"></i>Random Forest`, b.group, b.rf.toFixed(3), b.rfFpr + '%'] },
-      { cls: b.group === 'Combined' ? 'best' : '', cells: [`<i class="sw" style="background:${C.s2}"></i>Gradient Boosting`, b.group, b.gb.toFixed(3) + (b.group === 'Combined' ? '<span class="pill">best</span>' : ''), b.gbFpr + '%'] },
-    ]));
+    [['rf', C.s1, 'Random Forest'], ['gb', C.s2, 'Gradient Boosting']].flatMap(([k, c, name]) => binary.map((b) => {
+      const best = k === 'gb' && b.group === 'Combined';
+      return { cls: best ? 'best' : '', cells: [`<i class="sw" style="background:${c}"></i>${name}`, b.group, `${best ? '<b>' : ''}${b[k].toFixed(3)}${best ? '</b>' : ''}`, b[k + 'Fpr'] + '%'] };
+    })));
 
-  table('tblFam', [{ label: 'Family' }, { label: 'Rich paired', num: true }, { label: 'Unseen recall', num: true }],
+  table('tblPolicy', [{ label: 'Policy' }, { label: 'Macro-F1', num: true }, { label: 'FPR', num: true }],
+    policies.map((p) => ({ cls: p.selected ? 'best' : '', cells: [p.label + (p.selected ? '<span class="pill">selected</span>' : ''), p.f1.toFixed(3), p.fpr.toFixed(1) + '%'] })));
+
+  table('tblFam', [{ label: 'Family' }, { label: 'Rich paired', num: true }, { label: 'Unseen detected', num: true }, { label: 'Recall', num: true }],
     ['AgentTesla', 'CoinMiner', 'LockBit', 'RemcosRAT'].map((f) => {
       const c = families.find((x) => x.label === f), l = lofo.find((x) => x.label === f);
-      return { cells: [f, c.value, `${((l.hit / l.n) * 100).toFixed(1)}%`] };
+      return { cells: [f, c.value, `${l.hit} / ${l.n}`, `${((l.hit / l.n) * 100).toFixed(1)}%`] };
     }));
 
   table('tblLofo', [{ label: 'Withheld family' }, { label: 'Detected', num: true }, { label: 'Recall', num: true }],

@@ -334,3 +334,22 @@ main::-webkit-scrollbar { display: none; }
   .chart .bar { transform: none; }
   .chart .line-draw { stroke-dashoffset: 0; }
 }
+
+/* Compact tables inside experiment cards */
+.tbl.compact td { padding: 7px 8px; font-size: 12.5px; }
+.tbl.compact th { padding: 6px 8px; font-size: 10.5px; }
+.tbl b { color: var(--accent); font-weight: 700; }
+
+/* Reproduce chapter */
+.steps { counter-reset: s; display: grid; gap: 8px; }
+.steps li { list-style: none; display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.steps li::before { counter-increment: s; content: counter(s); width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; color: var(--accent); background: rgba(255,181,71,.1); border: 1px solid rgba(255,181,71,.25); }
+.steps .t { font-size: 13px; font-weight: 600; }
+.steps .d { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.45; }
+code, .code { font-family: var(--mono); font-size: 11.5px; color: #ffd08a; background: #0e1015; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+pre.code { display: block; padding: 10px 12px; margin-top: 6px; white-space: pre-wrap; color: #cfd3dc; line-height: 1.55; }
+.lims.four { grid-template-columns: repeat(4, 1fr); }
+.lims.four .card { padding: 15px 17px; }
+.lims.four .lim p { font-size: 12.5px; }
+.steps code { background: none; border: 0; padding: 0; color: #ffd08a; }
+.note code { background: none; border: 0; padding: 0; }
