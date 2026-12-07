@@ -1,4 +1,4 @@
-"""Make a demo static-only prediction from a sanitized feature record.
+﻿"""Make a demo static-only prediction from a sanitized feature record.
 
 Run from repository root:
     python src/models/predict.py --input path/to/static_features.json
@@ -69,7 +69,7 @@ def main():
             row[name] = pd.to_numeric(row[name], errors="raise")
         if not np.isfinite(row.to_numpy(dtype=float)).all():
             raise ValueError("Feature values must be finite numbers; missing/NaN/inf values are not accepted")
-        # Security: load only the trusted joblib model created locally by export_static_model.py.
+        # Security: load only the trusted joblib model created locally by export_final_models.py.
         model = joblib.load(model_path)
         pred = int(model.predict(row)[0])
         names = {0: "Benign", 1: "Malware"}
@@ -90,3 +90,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

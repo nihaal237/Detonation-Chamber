@@ -33,3 +33,22 @@ reports/
 *.pml
 # Local research data and validation outputs
 handoff3_validation/
+
+# Datasets and behavioral traces
+handoff3_validation/
+final_dataset_validation/
+Detonation_Chamber_Dataset_FINAL.zip
+Handoff3_for_Nihaal.zip
+
+# Trained model artifacts
+artifacts/
+*.joblib
+*.pkl
+
+# Generated runtime files
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+
+# Local experiment runs
+reports/pipeline_runs/
