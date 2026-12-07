@@ -201,9 +201,12 @@ The final workflow uses **individual scripts in the order above**. The supersede
 
 For controlled academic evaluation only. The project does not provide instructions to deploy malware or bypass host security. Keep all malware executables and sensitive capture media outside the source repository. The analytic scripts require sanitized records only. Do not load model files from untrusted sources because serialized Python models can execute code during deserialization.
 
-## Authors and acknowledgments
+## Group Members
 
-**Nihaal Durrani** — detection pipeline, feature engineering, machine learning, evaluation and dashboard.  
-**Abdul Moiz Khan** — isolated sandbox, automated collection, data preparation and dataset handover.
+| Name | Student ID |
+|---|---|
+| Nihaal Durrani | 23I-0831 |
+| Abdul Moiz Khan | 23L-0527 |
+| Burhan Shahzad | 23L-0624 |
 
 Developed for **CS3002 Information Security, Fall 2026**.
