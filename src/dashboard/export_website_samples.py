@@ -4,7 +4,7 @@ From the repository root, after Steps 1, 2 and export_final_models.py:
     python src/dashboard/export_website_samples.py
 
 Writes sanitized metadata only (no executables) to website/data/:
-  samples.json          every static record: 17 static features, behavior
+  samples.json/.js      every static record: 17 static features, behavior
                         features, cumulative 10/30/60/180 s counts and the
                         in-sample demo predictions of the three exported models
   events/<sha256>.json  first 200 observed events of each behavioral log
@@ -161,6 +161,9 @@ def main():
         "samples": samples,
     }
     (out / "samples.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    # Same data as a script, so sample.html also works when opened as a local file.
+    (out / "samples.js").write_text("window.DC_SAMPLES = " + json.dumps(payload, ensure_ascii=False) + ";\n",
+                                    encoding="utf-8")
     print(f"Exported {len(samples)} samples to {out} | models: {bool(models)} | logs: {archive is not None}")
     print("Sanitized metadata only. Predictions are in-sample demonstrations, not held-out results.")
 
