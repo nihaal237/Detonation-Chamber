@@ -211,7 +211,10 @@
   $('#saSelect').addEventListener('change', (e) => select(e.target.value));
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => current && render(current), 150); });
 
-  fetch('data/samples.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  // data/samples.js sets window.DC_SAMPLES, so the page also works when opened
+  // straight from disk (file://), where browsers block fetch().
+  (window.DC_SAMPLES ? Promise.resolve(window.DC_SAMPLES)
+    : fetch('data/samples.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })).then((d) => {
     data = d;
     $('#saCount').textContent = `${fmt(d.static_records)} static records • ${fmt(d.behavioral_records)} completed behavioral records`;
     $('#saContent').hidden = false;
