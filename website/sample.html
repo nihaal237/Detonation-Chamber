@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample analysis — Detonation Chamber</title>
+<meta name="description" content="Pick an executable from the final dataset and inspect its static PE features, sandbox behavior and demo model verdicts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23ffb547'/><circle cx='16' cy='16' r='7' fill='%230b0c10'/></svg>">
+</head>
+<body class="sample-page">
+<div class="atmos"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark"></span>
+    <span>Detonation Chamber<small>CS3002 · Information Security</small></span>
+  </a>
+  <nav class="tabs" aria-label="Pages">
+    <a href="index.html">Overview</a>
+    <a href="sample.html" class="active" aria-current="page">Sample analysis</a>
+  </nav>
+  <a class="btn sm" href="index.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    Back to overview
+  </a>
+</header>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<div class="sa-layout">
+  <!-- Sidebar: sample browser (mirrors the Streamlit dashboard sidebar) -->
+  <aside class="sa-side" aria-label="Sample browser">
+    <h2>Sample browser</h2>
+    <p class="sa-count" id="saCount">Loading samples…</p>
+    <label class="sa-label" for="saFilter">Label</label>
+    <div class="seg" id="saFilter" role="radiogroup" aria-label="Label filter">
+      <button type="button" role="radio" aria-checked="true" data-v="all">All</button>
+      <button type="button" role="radio" aria-checked="false" data-v="benign">Benign</button>
+      <button type="button" role="radio" aria-checked="false" data-v="malware">Malware</button>
+    </div>
+    <label class="sa-label" for="saSelect">Executable SHA-256</label>
+    <div class="sa-select-wrap">
+      <select class="sa-select" id="saSelect" disabled><option>Loading…</option></select>
+    </div>
+    <div class="sa-picked" id="saPicked"></div>
+    <p class="sa-foot">All records are sanitized metadata, not executable files.</p>
+  </aside>
+
+  <main class="sa-main" id="saMain">
+    <div id="saContent" hidden>
+      <!-- Selected executable -->
+      <section class="card sa-head">
+        <div class="sa-head-top">
+          <div>
+            <span class="eyebrow">Selected executable</span>
+            <code class="sa-sha" id="saSha"></code>
+          </div>
+          <div class="sa-tags" id="saTags"></div>
+        </div>
+        <div class="sa-kpis">
+          <div><div class="l">Static prediction</div><div class="v" id="kPred">—</div></div>
+          <div><div class="l">Static model score</div><div class="v" id="kScore">—</div></div>
+          <div><div class="l">File size</div><div class="v" id="kSize">—</div></div>
+          <div><div class="l">PE sections</div><div class="v" id="kSections">—</div></div>
+        </div>
+      </section>
+
+      <!-- Static -->
+      <div class="sa-row">
+        <section class="card">
+          <div class="card-head"><div><h3>Static PE characteristics</h3><div class="sub">Read from the file's structure with pefile</div></div></div>
+          <table class="tbl" id="tblStatic"></table>
+          <details class="sa-more">
+            <summary>All 17 static model features</summary>
+            <table class="tbl compact" id="tblAllStatic"></table>
+          </details>
+        </section>
+        <section class="card">
+          <div class="card-head"><div><h3>Imported API groups</h3><div class="sub">Count of imported functions per group</div></div></div>
+          <div class="chart" id="chApi"></div>
+          <p class="note">Network API imports are static PE characteristics; they do not mean observed network connections.</p>
+        </section>
+      </div>
+
+      <!-- Dynamic -->
+      <section class="card">
+        <div class="card-head"><div><h3>Dynamic sandbox behavior</h3><div class="sub">180-second Sysmon + Process Monitor observation in an isolated VM</div></div></div>
+        <div class="sa-verdicts" id="saVerdicts"></div>
+        <p class="note" id="saCohorts"></p>
+        <div id="saBehavior">
+          <div class="sa-kpis four">
+            <div><div class="l">Observed events</div><div class="v" id="kEvents">—</div></div>
+            <div><div class="l">Processes created</div><div class="v" id="kProc">—</div></div>
+            <div><div class="l">Observation</div><div class="v" id="kObs">—</div></div>
+            <div><div class="l">Behavior quality</div><div class="v" id="kQuality">—</div></div>
+          </div>
+          <div class="sa-row tight">
+            <table class="tbl compact" id="tblEvents"></table>
+            <div class="chart" id="chEvents"></div>
+          </div>
+          <p class="note" id="saUnique"></p>
+        </div>
+        <div class="sa-info" id="saNoBehavior" hidden>No complete behavioral feature record for this executable. Missing observations are not interpreted as zero activity.</div>
+      </section>
+
+      <!-- Timeline -->
+      <section class="card" id="saTimelineCard">
+        <div class="card-head">
+          <div><h3>Cumulative behavior over time</h3><div class="sub">Events observed by 10, 30, 60 and 180 seconds · hover for values</div></div>
+          <div class="legend" id="lgTimeline"></div>
+        </div>
+        <div class="chart" id="chTimeline"></div>
+        <div class="sa-info" id="saNoTimeline" hidden></div>
+        <details class="sa-more" id="saEventsBox">
+          <summary id="saEventsSummary">Event details</summary>
+          <div class="sa-scroll"><table class="tbl compact mono" id="tblEventDetails"></table></div>
+          <p class="note" id="saEventsMore"></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="sample.js"></script>
+</body>
+</html>
